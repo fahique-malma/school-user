@@ -158,9 +158,6 @@ export default function StaffDirectory() {
                           <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
                         </p>
                       )}
-                      <p className="mt-3 border-t border-gray-200 pt-3 text-xs text-[#646B73]">
-                        <strong>Qualification:</strong> {staff.qualification?.trim() || 'Not provided yet'}
-                      </p>
                       <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-in-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
                         <div className="min-h-0 overflow-hidden">
                           <p className="mt-3 border-t border-gray-200 pt-3 text-sm leading-relaxed text-[#646B73]">
