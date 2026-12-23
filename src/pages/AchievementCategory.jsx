@@ -3,7 +3,7 @@ import { Calendar, Trophy, Sparkles, BookOpen } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
-import api, { API_BASE } from '../services/api';
+import api, { imageUrl } from '../services/api';
 
 const CATEGORY_META = {
   academic: {
@@ -118,9 +118,13 @@ export default function AchievementCategory({ category = 'academic' }) {
                 >
                   <div className="h-56 overflow-hidden bg-gray-100 relative">
                     <img
-                      src={`${API_BASE}/achievements/${item._id}/image`}
+                      src={imageUrl(`/achievements/${item._id}/image`, {
+                        width: 720,
+                        version: item.updatedAt,
+                      })}
                       alt={item.title}
                       loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}

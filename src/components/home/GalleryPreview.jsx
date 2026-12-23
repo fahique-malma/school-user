@@ -3,7 +3,7 @@ import { ArrowRight, Image as ImageIcon } from 'lucide-react';
 import Container from '../common/Container';
 import SectionHeading from '../common/SectionHeading';
 import Button from '../common/Button';
-import api, { API_BASE } from '../../services/api';
+import api, { imageUrl } from '../../services/api';
 
 export default function GalleryPreview() {
   const [previewItems, setPreviewItems] = useState([]);
@@ -109,9 +109,13 @@ export default function GalleryPreview() {
                 className="relative rounded-2xl overflow-hidden shadow-sm group bg-white border border-gray-200 aspect-[4/3]"
               >
                 <img
-                  src={`${API_BASE}/gallery/${item._id}/image`}
+                  src={imageUrl(`/gallery/${item._id}/image`, {
+                    width: 640,
+                    version: item.updatedAt,
+                  })}
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}

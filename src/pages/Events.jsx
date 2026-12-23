@@ -3,7 +3,7 @@ import { Calendar, Clock, MapPin, CalendarDays } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
-import api, { API_BASE } from '../services/api';
+import api, { imageUrl } from '../services/api';
 
 export default function Events() {
   const [items, setItems] = useState([]);
@@ -41,7 +41,7 @@ export default function Events() {
                 <article key={item._id} className="group rounded-2xl bg-[#FAFAF7] border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
                   {item.hasImage && (
                     <div className="h-48 overflow-hidden bg-gray-100">
-                      <img src={`${API_BASE}/events/${item._id}/image`} alt={item.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img src={imageUrl(`/events/${item._id}/image`, { width: 720, version: item.updatedAt })} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                   )}
                   <div className="p-6 flex-1 flex flex-col space-y-2">

@@ -2,7 +2,7 @@ import PageBanner from '../components/common/PageBanner';
 import React, { useEffect, useState } from 'react';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
-import api, { API_BASE } from '../services/api';
+import api, { imageUrl } from '../services/api';
 import { Search, Users } from 'lucide-react';
 
 const isCommitteeCategory = (categoryName) =>
@@ -133,9 +133,13 @@ export default function StaffDirectory() {
                     <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-100 to-slate-300">
                       {staff.hasImage ? (
                         <img
-                          src={`${API_BASE}/staff/${staff._id}/image`}
+                          src={imageUrl(`/staff/${staff._id}/image`, {
+                            width: 480,
+                            version: staff.updatedAt,
+                          })}
                           alt={staff.name}
                           loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (

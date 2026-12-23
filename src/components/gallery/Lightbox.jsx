@@ -1,10 +1,31 @@
 import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { imageUrl } from '../../services/api';
 
 export default function Lightbox({ isOpen, onClose, items = [], activeIndex = 0, onIndexChange }) {
   if (!isOpen || !items.length) return null;
 
   const currentItem = items[activeIndex] || items[0];
+  const currentSrc = currentItem._id
+    ? imageUrl(`/gallery/${currentItem._id}/image`, {
+        width: 1600,
+        version: currentItem.updatedAt,
+      })
+    : currentItem.image || currentItem.url;
+
+  useEffect(() => {
+    if (!isOpen || items.length < 2) return;
+    [activeIndex - 1, activeIndex + 1].forEach((offset) => {
+      const neighbor = items[(offset + items.length) % items.length];
+      if (neighbor?._id) {
+        const preload = new Image();
+        preload.src = imageUrl(`/gallery/${neighbor._id}/image`, {
+          width: 1600,
+          version: neighbor.updatedAt,
+        });
+      }
+    });
+  }, [isOpen, activeIndex, items]);
 
   const handlePrev = (e) => {
     e.stopPropagation();
@@ -55,8 +76,9 @@ export default function Lightbox({ isOpen, onClose, items = [], activeIndex = 0,
         onClick={(e) => e.stopPropagation()}
       >
         <img
-          src={currentItem.image || currentItem.url}
+          src={currentSrc}
           alt={currentItem.title}
+          decoding="async"
           className="max-h-[70vh] w-auto object-contain rounded-xl shadow-2xl border border-white/10"
         />
         <div className="mt-4 text-center text-white space-y-1">

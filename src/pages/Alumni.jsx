@@ -4,7 +4,7 @@ import Container from '../components/common/Container';
 import SectionHeading from '../components/common/SectionHeading';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Button from '../components/common/Button';
-import api, { API_BASE } from '../services/api';
+import api, { imageUrl } from '../services/api';
 import { GraduationCap, ArrowRight } from 'lucide-react';
 
 export default function Alumni() {
@@ -84,9 +84,13 @@ export default function Alumni() {
                   >
                     <div className="h-52 bg-gray-100 overflow-hidden relative">
                       <img
-                        src={`${API_BASE}/alumni/${alum._id}/image`}
+                        src={imageUrl(`/alumni/${alum._id}/image`, {
+                          width: 480,
+                          version: alum.updatedAt,
+                        })}
                         alt={alum.name}
                         loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
                         }}

@@ -5,6 +5,19 @@ export const API_BASE = configuredApiUrl
   ? (configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`)
   : '/api';
 
+// Builds versioned, optionally resized API image URLs.
+// `version` should be the item's updatedAt so updated images bust the cache.
+export const imageUrl = (path, { width, version } = {}) => {
+  const params = new URLSearchParams();
+  if (width) params.set('w', String(width));
+  if (version) {
+    const stamp = new Date(version).getTime();
+    params.set('v', String(Number.isFinite(stamp) && stamp > 0 ? stamp : version));
+  }
+  const query = params.toString();
+  return `${API_BASE}${path}${query ? `?${query}` : ''}`;
+};
+
 const api = axios.create({
   baseURL: API_BASE,
   headers: {

@@ -4,7 +4,7 @@ import { Calendar, ArrowLeft, User } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
-import api, { API_BASE } from '../services/api';
+import api, { imageUrl } from '../services/api';
 
 export default function NewsDetail() {
   const { id } = useParams();
@@ -41,7 +41,7 @@ export default function NewsDetail() {
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to All News
               </Link>
               {article.hasImage && (
-                <img src={`${API_BASE}/news/${article._id}/image`} alt={article.title} className="w-full max-h-[420px] object-cover rounded-2xl border border-gray-200" />
+                <img src={imageUrl(`/news/${article._id}/image`, { width: 1200, version: article.updatedAt })} alt={article.title} decoding="async" className="w-full max-h-[420px] object-cover rounded-2xl border border-gray-200" />
               )}
               <div className="flex flex-wrap items-center gap-4 text-xs text-[#646B73]">
                 <span className="inline-flex items-center gap-1.5">

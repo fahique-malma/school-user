@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Container from '../common/Container';
 import Lightbox from '../gallery/Lightbox';
-import api, { API_BASE } from '../../services/api';
+import api, { imageUrl } from '../../services/api';
 
 const GALLERY_CATEGORIES = [
   'All',
@@ -46,7 +46,10 @@ export default function GalleryGrid() {
         const mapped = (res.data.data || []).map((item) => ({
           ...item,
           id: item._id,
-          image: `${API_BASE}/gallery/${item._id}/image`,
+          image: imageUrl(`/gallery/${item._id}/image`, {
+            width: 800,
+            version: item.updatedAt,
+          }),
           caption: item.description || item.caption || '',
         }));
 
@@ -136,6 +139,7 @@ export default function GalleryGrid() {
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
+                    decoding="async"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}
