@@ -1,11 +1,24 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Container from '../common/Container';
 import Lightbox from '../gallery/Lightbox';
-import api from '../../services/api';
+import api, { API_BASE } from '../../services/api';
 
-const GALLERY_CATEGORIES = ['All', 'Campus', 'Academics', 'Sports', 'Cultural', 'Events'];
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
-
+const GALLERY_CATEGORIES = [
+  'All',
+  'Campus',
+  'Academics',
+  'Sports',
+  'Cultural',
+  'Events',
+  'Memories Down the Lane',
+  'Chemistry Lab',
+  'Computer Lab',
+  'Physics Lab',
+  'Nursery',
+  'Primary',
+  'High School',
+  'Pre University',
+];
 export default function GalleryGrid() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [items, setItems] = useState([]);

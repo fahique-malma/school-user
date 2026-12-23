@@ -8,8 +8,8 @@ import Button from '../components/common/Button';
 import ChronicleTimeline from '../components/common/ChronicleTimeline';
 import VisionMissionSection from '../components/common/VisionMissionSection';
 import AchievementsSection from '../components/common/AchievementsSection';
-import { principalMessage } from '../data/institution';
-import campusPhoto from '../assets/images/school.png';
+import { principalMessage, schoolLeadershipMessages } from '../data/institution';
+import campusPhoto from '../assets/images/school.webp';
 import {
   ArrowRight,
   CheckCircle2,
@@ -74,6 +74,8 @@ export default function About() {
           <img 
             src={campusPhoto} 
             alt="Stracey Memorial Heritage Architecture" 
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-top filter contrast-125"
           />
           {/* Seamless fading into the warm ivory #FAF8F3 canvas */}
@@ -197,6 +199,7 @@ export default function About() {
                     src={campusPhoto}
                     alt="Stracey Memorial Historic Heritage Building"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
                   />
                   {/* Subtle dark gradient at bottom for depth */}
@@ -247,6 +250,8 @@ export default function About() {
           <img 
             src={campusPhoto} 
             alt="Stracey Memorial Campus Silhouette" 
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-top filter contrast-125"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#F8FAFC]/55 to-[#F8FAFC]" />
@@ -278,6 +283,8 @@ export default function About() {
               <img
                 src={principalMessage.image}
                 alt={principalMessage.name}
+                loading="lazy"
+                decoding="async"
                 className="w-48 h-48 mx-auto rounded-2xl object-cover border-4 border-[#C9A66B] shadow-md"
               />
               <div>
@@ -321,6 +328,55 @@ export default function About() {
           </div>
         </Container>
       </section>
+
+      {schoolLeadershipMessages.map((message, index) => (
+        <section
+          id={message.id}
+          key={message.id}
+          className={`scroll-mt-24 py-16 sm:py-20 lg:py-24 ${
+            index % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F3]'
+          }`}
+        >
+          <Container className="max-w-[1240px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="lg:col-span-8 space-y-5">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#234E78] bg-[#234E78]/10 px-3 py-1 rounded-full">
+                  <Quote className="w-3.5 h-3.5" />
+                  <span>{message.role}&apos;s Message</span>
+                </div>
+                <div className="space-y-4 text-base text-[#646B73] leading-relaxed">
+                  {message.message.map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex}>{paragraph}</p>
+                  ))}
+                  <p>Warm regards,</p>
+                </div>
+                <div className="space-y-1 text-sm font-semibold text-[#17344E]">
+                  {message.signature.map((line, signatureIndex) => (
+                    <p key={signatureIndex}>{line}</p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 bg-[#FAFAF7] rounded-2xl p-6 border border-gray-200 text-center space-y-4 shadow-sm">
+                <img
+                  src={message.image}
+                  alt={message.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[4/3] rounded-2xl object-cover border-4 border-[#C9A66B] shadow-md"
+                />
+                <div>
+                  <h2 className="font-serif text-2xl font-bold text-[#17344E]">{message.name}</h2>
+                  <p className="text-xs font-bold text-[#C9A66B] uppercase tracking-wider mt-1">
+                    {message.qualification}
+                  </p>
+                  <p className="text-xs text-[#234E78] font-semibold mt-1">{message.designation}</p>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
+      ))}
 
     </div>
   );

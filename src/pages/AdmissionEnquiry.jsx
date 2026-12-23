@@ -47,6 +47,10 @@ export default function AdmissionEnquiry() {
                       <a href={`tel:${institutionInfo.altPhone}`} className="hover:text-[#234E78]">
                         {institutionInfo.altPhone}
                       </a>
+                      {' / '}
+                      <a href={`tel:${institutionInfo.altPhone2}`} className="hover:text-[#234E78]">
+                        {institutionInfo.altPhone2}
+                      </a>
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">

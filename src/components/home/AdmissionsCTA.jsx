@@ -14,13 +14,14 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import Container from '../common/Container';
-import schoolBuilding from '../../assets/images/school.png';
+import schoolBuilding from '../../assets/images/school.webp';
+import { institutionInfo } from '../../data/institution';
 
 export default function AdmissionsCTA() {
   const [downloadSuccess, setDownloadSuccess] = useState(null);
 
   const handleDownloadApp = () => {
-    setDownloadSuccess('Admission Application Form 2026-27 downloaded successfully.');
+    setDownloadSuccess('Admission Application Form 2027-28 downloaded successfully.');
     setTimeout(() => setDownloadSuccess(null), 3500);
   };
 
@@ -33,6 +34,8 @@ export default function AdmissionsCTA() {
         <img 
           src={schoolBuilding} 
           alt="Stracey Memorial Campus" 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-top filter contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#F8FAFC]/50 to-[#F8FAFC]" />
@@ -92,7 +95,7 @@ export default function AdmissionsCTA() {
             {/* 1. Admission Pill Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4E9D0] border border-[#E7C47A] text-[#16324F] text-[11px] sm:text-[11.5px] font-bold tracking-[0.08em] uppercase shadow-2xs">
               <GraduationCap className="w-4 h-4 text-[#16324F] stroke-[2.2]" />
-              <span>ADMISSIONS OPEN 2026–27</span>
+              <span>ADMISSIONS OPEN 2027–28</span>
             </div>
 
             {/* 2. Large Editorial Serif Heading */}
@@ -222,12 +225,28 @@ export default function AdmissionsCTA() {
                       <span className="text-[11px] font-bold tracking-wider text-[#C99A3D] uppercase block">
                         DIRECT PHONE
                       </span>
-                      <a 
-                        href="tel:+918025595235" 
-                        className="text-[15px] sm:text-[16px] font-semibold text-white hover:text-[#E7C47A] transition-colors inline-block"
-                      >
-                        +91 80 2559 5235
-                      </a>
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                        <a
+                          href={`tel:${institutionInfo.phone}`}
+                          className="text-[15px] sm:text-[16px] font-semibold text-white hover:text-[#E7C47A] transition-colors inline-block"
+                        >
+                          {institutionInfo.phone}
+                        </a>
+                        <span className="text-white/40">/</span>
+                        <a
+                          href={`tel:${institutionInfo.altPhone}`}
+                          className="text-[15px] sm:text-[16px] font-semibold text-white hover:text-[#E7C47A] transition-colors inline-block"
+                        >
+                          {institutionInfo.altPhone}
+                        </a>
+                        <span className="text-white/40">/</span>
+                        <a
+                          href={`tel:${institutionInfo.altPhone2}`}
+                          className="text-[15px] sm:text-[16px] font-semibold text-white hover:text-[#E7C47A] transition-colors inline-block"
+                        >
+                          {institutionInfo.altPhone2}
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -244,10 +263,10 @@ export default function AdmissionsCTA() {
                         ADMISSIONS EMAIL
                       </span>
                       <a 
-                        href="mailto:admissions@stracey50.com" 
+                        href={`mailto:${institutionInfo.admissionEmail}`} 
                         className="text-[14px] sm:text-[14.5px] font-semibold text-white hover:text-[#E7C47A] transition-colors truncate block"
                       >
-                        admissions@stracey50.com
+                        {institutionInfo.admissionEmail}
                       </a>
                     </div>
                   </div>

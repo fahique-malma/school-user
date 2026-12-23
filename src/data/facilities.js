@@ -1,30 +1,34 @@
+import computerScienceLabImage from "../assets/images/computer-science-lab.webp";
+import scienceLabPracticalImage from "../assets/images/science-lab-practical.webp";
+import scienceLabChemistryImage from "../assets/images/science-lab-chemistry.webp";
+
 export const facilitiesData = [
   {
     id: "science-labs",
     title: "Physics, Chemistry & Biology Laboratories",
     category: "Academic",
-    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800",
+    images: [scienceLabPracticalImage, scienceLabChemistryImage],
     description: "Fully equipped with modern apparatus, specimen collections, safety equipment, and individual test stations enabling hands-on practical inquiry."
   },
   {
     id: "computer-lab",
     title: "Cyber & Computer Science Lab",
     category: "Technology",
-    image: "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&q=80&w=800",
+    image: computerScienceLabImage,
     description: "High-speed networked computing systems running modern programming environments, web fundamentals, and digital literacy tools."
   },
   {
     id: "library",
     title: "Central Reading Library & Resource Center",
     category: "Learning",
-    image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=800",
+    image: "https://plus.unsplash.com/premium_photo-1677567996070-68fa4181775a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "An extensive archive of state board textbooks, reference encyclopedias, national journals, fiction, and calm study workstations."
   },
   {
     id: "sports-court",
     title: "Basketball, Badminton & Throwball Courts",
     category: "Athletics",
-    image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Dedicated open-air sports courts for team coaching, annual athletic tournaments, inter-school tournaments, and morning drills."
   },
   {

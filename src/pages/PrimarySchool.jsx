@@ -67,6 +67,7 @@ export default function PrimarySchool() {
               <img
                 src={primaryDivImage}
                 alt="Stracey Memorial Primary students in interactive classroom"
+                decoding="async"
                 className="w-full h-96 rounded-2xl object-cover shadow-xl border-4 border-white"
               />
             </div>

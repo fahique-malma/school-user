@@ -1,7 +1,7 @@
 export const announcementsData = [
   {
     id: 1,
-    title: "Admissions Open for Academic Year 2026–27",
+    title: "Admissions Open for the Academic Year 2027–28",
     badge: "Admissions",
     date: "November 2026",
     urgent: true,

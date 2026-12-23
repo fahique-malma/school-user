@@ -32,12 +32,26 @@ export default function Infrastructure() {
                 className="rounded-2xl overflow-hidden bg-[#FAFAF7] border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
               >
                 <div className="h-60 overflow-hidden relative">
-                  <img
-                    src={fac.image}
-                    alt={fac.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+                  {fac.images ? (
+                    <div className="grid h-full grid-cols-2">
+                      {fac.images.map((image, index) => (
+                        <img
+                          key={image}
+                          src={image}
+                          alt={`${fac.title} ${index + 1}`}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <img
+                      src={fac.image}
+                      alt={fac.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
                   <div className="absolute top-4 left-4 bg-[#234E78] text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">
                     {fac.category}
                   </div>

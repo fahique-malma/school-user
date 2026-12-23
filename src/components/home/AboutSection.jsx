@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { History, Shield, GraduationCap, ArrowRight } from 'lucide-react';
 import Container from '../common/Container';
-import buildingPhoto from '../../assets/images/school.png';
+import buildingPhoto from '../../assets/images/school.webp';
 
 export default function AboutSection() {
   return (
@@ -15,6 +15,8 @@ export default function AboutSection() {
         <img 
           src={buildingPhoto} 
           alt="Stracey Memorial Heritage Silhouette" 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-top filter contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#F8FAFC]/60 to-[#F8FAFC]" />
@@ -61,6 +63,7 @@ export default function AboutSection() {
                 src={buildingPhoto}
                 alt="Stracey Memorial Historic Heritage Building"
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
               />
 

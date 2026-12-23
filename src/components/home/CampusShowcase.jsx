@@ -29,12 +29,26 @@ export default function CampusShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Featured Large Facility (7 cols) */}
           <div className="lg:col-span-7 relative rounded-2xl overflow-hidden shadow-2xl group min-h-[380px] lg:min-h-full">
-            <img
-              src={featuredFacility.image}
-              alt={featuredFacility.title}
-              loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
+            {featuredFacility.images ? (
+              <div className="absolute inset-0 grid grid-cols-2">
+                {featuredFacility.images.map((image, index) => (
+                  <img
+                    key={image}
+                    src={image}
+                    alt={`${featuredFacility.title} ${index + 1}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                ))}
+              </div>
+            ) : (
+              <img
+                src={featuredFacility.image}
+                alt={featuredFacility.title}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 space-y-2">
               <span className="inline-block px-3 py-1 rounded bg-[#C9A66B] text-[#17344E] text-xs font-bold uppercase tracking-wider">

@@ -64,4 +64,19 @@ export const galleryItems = [
   }
 ];
 
-export const galleryCategories = ["All", "Campus", "Academics", "Sports", "Cultural", "Events"];
+export const galleryCategories = [
+  "All",
+  "Campus",
+  "Academics",
+  "Sports",
+  "Cultural",
+  "Events",
+  "Memories Down the Lane",
+  "Chemistry Lab",
+  "Computer Lab",
+  "Physics Lab",
+  "Nursery",
+  "Primary",
+  "High School",
+  "Pre University",
+];

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import Container from '../common/Container';
 import { institutionInfo } from '../../data/institution';
-import institutionLogo from '../../assets/images/logo.jpg';
+import institutionLogo from '../../assets/images/logo.webp';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -31,6 +31,10 @@ export default function Footer() {
                 <img
                   src={institutionLogo}
                   alt="Stracey Memorial Logo"
+                  width="114"
+                  height="121"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -188,11 +192,21 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-[#C9A66B] shrink-0 mt-1" />
                 <span>#52, St. Mark's Road, Shanthala Nagar, Ashok Nagar, Bengaluru – 560001</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C9A66B] shrink-0" />
-                <a href={`tel:${institutionInfo.phone}`} className="hover:text-white">
-                  {institutionInfo.phone}
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#C9A66B] shrink-0 mt-0.5" />
+                <span className="flex flex-wrap items-center gap-x-1">
+                  <a href={`tel:${institutionInfo.phone}`} className="hover:text-white">
+                    {institutionInfo.phone}
+                  </a>
+                  <span className="text-gray-500">/</span>
+                  <a href={`tel:${institutionInfo.altPhone}`} className="hover:text-white">
+                    {institutionInfo.altPhone}
+                  </a>
+                  <span className="text-gray-500">/</span>
+                  <a href={`tel:${institutionInfo.altPhone2}`} className="hover:text-white">
+                    {institutionInfo.altPhone2}
+                  </a>
+                </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C9A66B] shrink-0" />

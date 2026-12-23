@@ -4,10 +4,8 @@ import Container from '../components/common/Container';
 import SectionHeading from '../components/common/SectionHeading';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Button from '../components/common/Button';
-import api from '../services/api';
+import api, { API_BASE } from '../services/api';
 import { GraduationCap, ArrowRight } from 'lucide-react';
-
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 export default function Alumni() {
   const [alumni, setAlumni] = useState([]);

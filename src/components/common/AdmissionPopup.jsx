@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { X, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
-import schoolBuilding from '../../assets/images/school.png';
-import schoolLogo from '../../assets/images/logo.jpg';
+import schoolBuilding from '../../assets/images/school.webp';
+import schoolLogo from '../../assets/images/logo.webp';
 
 const SESSION_KEY = 'stracey_admission_popup_shown_session';
 const DONT_SHOW_KEY = 'stracey_admission_popup_dismiss_until';
@@ -109,6 +109,8 @@ export default function AdmissionPopup() {
           <img 
             src={schoolBuilding} 
             alt="Stracey Memorial Campus" 
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center filter contrast-110 brightness-95 scale-105"
           />
 
@@ -121,7 +123,7 @@ export default function AdmissionPopup() {
             {/* Small Badge */}
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C9A55D] text-[#153653] text-[10px] sm:text-[11px] font-bold tracking-widest uppercase shadow-xs">
               <Sparkles className="w-3 h-3 fill-current" />
-              <span>ADMISSIONS OPEN • 2026–27</span>
+              <span>ADMISSIONS OPEN • 2027–28</span>
             </div>
 
             {/* Main Serif Headline */}
@@ -134,6 +136,10 @@ export default function AdmissionPopup() {
             <p className="hidden sm:block text-xs text-gray-200/90 leading-relaxed max-w-xs font-normal">
               Give your child an education built on knowledge, values, discipline, and opportunity.
             </p>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-[#C9A55D]/60 text-[#F4D28A] text-[10px] sm:text-[11px] font-extrabold tracking-[0.12em]">
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
+              <span>FAITH, TOIL, UNITY</span>
+            </div>
           </div>
 
           {/* Subtle Bottom Gold Hairline */}
@@ -149,11 +155,13 @@ export default function AdmissionPopup() {
               <img 
                 src={schoolLogo} 
                 alt="Stracey Memorial Crest" 
+                loading="lazy"
+                decoding="async"
                 className="w-11 h-11 sm:w-13 sm:h-13 rounded-xl object-contain border border-gray-100 p-0.5 shadow-xs shrink-0"
               />
               <div>
-                <h3 className="font-serif text-lg sm:text-2xl font-bold text-[#153653] leading-snug">
-                  Admissions Open 2026–27
+                <h3 className="font-serif text-base sm:text-xl font-bold text-[#153653] leading-snug">
+                  Admissions Open for the Academic Year 2027–28.
                 </h3>
                 <p className="text-xs sm:text-[13px] text-[#52657A] mt-0.5 font-normal">
                   Join a legacy of over six decades of educational excellence.

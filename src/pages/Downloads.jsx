@@ -3,10 +3,8 @@ import React, { useEffect, useState } from 'react';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Button from '../components/common/Button';
-import api from '../services/api';
+import api, { API_BASE } from '../services/api';
 import { Download as DownloadIcon, FileText, Calendar, CheckCircle2 } from 'lucide-react';
-
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 const formatBytes = (bytes) => {
   if (!bytes) return '0 KB';

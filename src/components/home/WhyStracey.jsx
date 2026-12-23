@@ -9,7 +9,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import Container from '../common/Container';
-import schoolBuilding from '../../assets/images/school.png';
+import schoolBuilding from '../../assets/images/school.webp';
 
 const pillars = [
   {
@@ -218,6 +218,8 @@ export default function WhyStracey() {
         <img 
           src={schoolBuilding} 
           alt="Stracey Memorial Campus Silhouette" 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-top filter contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#F8FAFC]/60 to-[#F8FAFC]" />

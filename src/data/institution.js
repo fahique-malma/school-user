@@ -1,3 +1,6 @@
+import headmasterImage from "../assets/images/headmaster-umesha.webp";
+import headmistressImage from "../assets/images/headmistress-indumathi.webp";
+
 export const institutionInfo = {
   name: "Stracey Memorial Education Society",
   shortName: "Stracey Memorial",
@@ -7,10 +10,11 @@ export const institutionInfo = {
   tagline: "Growing Minds. Building Futures.",
   philosophy: "Education rooted in values, strengthened by knowledge, and inspired by opportunity.",
   address: "#52, St. Mark's Road, Shanthala Nagar, Ashok Nagar, Bengaluru - 560001, Karnataka, India",
-  phone: "+91 80 2559 5235",
-  altPhone: "+91 80 2559 2558",
-  email: "straceymemorial@gmail.com",
-  admissionEmail: "admissions@stracey50.com",
+  phone: "9448599689",
+  altPhone: "9880943425",
+  altPhone2: "9480316343",
+  email: "stracey06@yahoo.co.in",
+  admissionEmail: "stracey06@yahoo.co.in",
   officeHours: "Monday to Friday: 8:30 AM - 4:00 PM | Saturday: 8:30 AM - 1:00 PM",
   divisions: [
     "Stracey Memorial Nursery School",
@@ -26,7 +30,7 @@ export const institutionInfo = {
   ],
   socialLinks: {
     facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
+    instagram: "https://www.instagram.com/straceycomppu06?gwpx=MWpndHViY3N3b3I3Yg==",
     youtube: "https://youtube.com",
     linkedin: "https://linkedin.com"
   }
@@ -44,6 +48,46 @@ export const principalMessage = {
     "We invite parents and prospective students to join a warm educational community where each young mind is empowered with confidence, knowledge, and ethical clarity for the future."
   ]
 };
+
+export const schoolLeadershipMessages = [
+  {
+    id: "headmaster-message",
+    role: "Headmaster",
+    name: "Mr. M. S. Umesha",
+    qualification: "BSc., BEd.",
+    designation: "Headmaster, High School Section",
+    image: headmasterImage,
+    signature: [
+      "Mr.M S UMESHA    BSc., BEd.",
+      "Headmaster, High School Section",
+      "Stracey Memorial Composite PU College"
+    ],
+    message: [
+      "It is a privilege to pen this message for Stracey Memorial Composite PU College.",
+      "As the Headmaster of the High School section, I take immense pride in witnessing the seamless journey our students make from their foundational years into the Pre-University wing. Our High School strives to instill curiosity, discipline, and strong moral values, preparing young minds not just for board examinations, but for the broader challenges of higher education and life beyond the classroom.",
+      "Stracey Memorial Composite PU College stands as a natural and inspiring continuation of this mission. With its dedicated faculty, rich academic environment, and commitment to holistic development, the school nurtures our outgoing high school students into confident, capable, and socially responsible young adults.",
+      "I extend my warmest wishes to the Management, faculty, and students of Stracey Memorial Composite PU College. May this institution continue to reach greater heights of academic excellence and remain a beacon of learning and character building for generations to come."
+    ]
+  },
+  {
+    id: "headmistress-message",
+    role: "Headmistress",
+    name: "Mrs. G. Indumathi",
+    qualification: "B.A., T.C.H.",
+    designation: "Headmistress, Primary Section",
+    image: headmistressImage,
+    signature: [
+      "Mrs  G .INDUMATHI. BA., TCH",
+      "Headmistress, Primary Section",
+      "Stracey Memorial Composite PU College"
+    ],
+    message: [
+      "Welcome to the Primary Section of Stracey Memorial Composite PU College, where the foundation for lifelong learning is built with care, curiosity, and character.",
+      "At this formative stage, our focus is on nurturing each child's natural wonder while instilling strong values, discipline, and confidence. Through a balanced blend of foundational academics, creative expression, and value-based education, we strive to create a warm, safe, and stimulating environment where every young learner feels encouraged to ask questions, explore new ideas, and discover their unique strengths.",
+      "Together with our dedicated faculty and supportive parent community, we remain committed to guiding our children into compassionate, responsible, and joyful learners."
+    ]
+  }
+];
 
 export const managementMembers = [
   {

@@ -2,44 +2,63 @@ import PageBanner from '../components/common/PageBanner';
 import React, { useEffect, useState } from 'react';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
-import api from '../services/api';
+import api, { API_BASE } from '../services/api';
 import { Search, Users } from 'lucide-react';
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const isCommitteeCategory = (categoryName) =>
+  categoryName?.trim().toLowerCase() === 'management committee';
 
-const STAFF_CATEGORIES = [
-  'All',
-  'Stracey Memorial Composite PU College',
-  'Stracey Memorial High School',
-  'Stracey Memorial Primary School',
-  'Physical Education',
-];
+const getCategoryDisplayName = (name) =>
+  name?.trim().toLowerCase() === 'school leadership' ? 'Staff' : name;
+
+const getStaffDetailsDisplayName = (name) =>
+  name?.trim().toLowerCase() === 'school leadership' ? 'Staff' : name;
+
+const isCommitteeCategoryName = (category) => isCommitteeCategory(category.name);
 
 export default function StaffDirectory() {
   const [staffList, setStaffList] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [selectedCat, setSelectedCat] = useState('All');
+  const [selectedCat, setSelectedCat] = useState('management-committee');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    api
-      .get('/staff')
-      .then((res) => setStaffList(res.data?.data || []))
+    Promise.all([api.get('/staff'), api.get('/staff-categories')])
+      .then(([staffRes, categoryRes]) => {
+        setStaffList(staffRes.data?.data || []);
+        const loadedCategories = categoryRes.data?.data || [];
+        setCategories(loadedCategories);
+        const managementCategory = loadedCategories.find(isCommitteeCategoryName);
+        if (managementCategory) setSelectedCat(String(managementCategory._id));
+      })
       .catch((err) => setError(err.response?.data?.message || 'Unable to load faculty directory.'))
       .finally(() => setLoading(false));
   }, []);
 
+  const visibleCategories = categories.some(isCommitteeCategoryName)
+    ? categories
+    : [{ _id: 'management-committee', name: 'Management Committee' }, ...categories];
+  const categoryNameById = new Map(
+    categories.map((category) => [String(category._id), getCategoryDisplayName(category.name)])
+  );
+
   const filteredStaff = staffList.filter((s) => {
+    const categoryId = String(s.category?._id || s.category || '');
+    const categoryName = categoryNameById.get(categoryId) || getCategoryDisplayName(s.section) || '';
     const matchesCat =
-      selectedCat === 'All' || s.institution === selectedCat || s.department === selectedCat;
+      selectedCat === 'management-committee'
+        ? isCommitteeCategory(categoryName)
+        : categoryId === selectedCat;
     const q = search.toLowerCase();
     const matchesSearch =
       !q ||
       s.name?.toLowerCase().includes(q) ||
       s.designation?.toLowerCase().includes(q) ||
       s.department?.toLowerCase().includes(q) ||
-      s.institution?.toLowerCase().includes(q);
+      s.institution?.toLowerCase().includes(q) ||
+      categoryName.toLowerCase().includes(q);
     return matchesCat && matchesSearch;
   });
 
@@ -55,20 +74,19 @@ export default function StaffDirectory() {
 
       <div className="py-16 bg-white">
         <Container>
-          {/* Filters */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12">
             <div className="flex flex-wrap items-center gap-2">
-              {STAFF_CATEGORIES.map((cat) => (
+              {visibleCategories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setSelectedCat(cat)}
+                  key={cat._id}
+                  onClick={() => setSelectedCat(String(cat._id))}
                   className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                    selectedCat === cat
+                    selectedCat === String(cat._id)
                       ? 'bg-[#234E78] text-white'
                       : 'bg-[#F1F3F0] text-[#646B73] hover:bg-gray-200'
                   }`}
                 >
-                  {cat}
+                  {getCategoryDisplayName(cat.name)}
                 </button>
               ))}
             </div>
@@ -100,50 +118,82 @@ export default function StaffDirectory() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredStaff.map((staff) => (
-                <div
-                  key={staff._id}
-                  className="rounded-2xl overflow-hidden bg-[#FAFAF7] border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
-                >
-                  <div className="h-64 overflow-hidden relative bg-gray-100">
-                    <img
-                      src={`${API_BASE}/staff/${staff._id}/image`}
-                      alt={staff.name}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#17344E]/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <span className="text-[11px] font-bold text-[#C9A66B] uppercase tracking-wider">
-                        {staff.department}
-                      </span>
-                    </div>
-                  </div>
+              {filteredStaff.map((staff) => {
+                const categoryId = String(staff.category?._id || staff.category || '');
+                const categoryName =
+                  categoryNameById.get(categoryId) || getCategoryDisplayName(staff.section) || '';
+                const isCommittee = isCommitteeCategory(categoryName);
 
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
-                    <div>
-                      <h3 className="font-serif text-xl font-bold text-[#17344E]">
-                        {staff.name}
-                      </h3>
-                      <p className="text-xs text-[#234E78] font-semibold mt-0.5">
-                        {staff.designation}
-                      </p>
-                      <p className="text-xs text-[#646B73] mt-1">
-                        {staff.institution}
-                      </p>
-                      <div className="pt-3 border-t border-gray-200 text-xs text-[#646B73] space-y-1">
-                        <p><strong>Qualification:</strong> {staff.qualification}</p>
-                        {staff.experience && (
-                          <p><strong>Experience:</strong> {staff.experience}</p>
-                        )}
+                return isCommittee ? (
+                  <article
+                    key={staff._id}
+                    tabIndex={0}
+                    className="group rounded-2xl border border-gray-200 bg-[#FAFAF7] shadow-sm transition-shadow duration-300 hover:shadow-xl focus-within:shadow-xl"
+                  >
+                    <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-100 to-slate-300">
+                      {staff.hasImage ? (
+                        <img
+                          src={`${API_BASE}/staff/${staff._id}/image`}
+                          alt={staff.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center">
+                          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-[#234E78] text-3xl font-bold text-white shadow-lg">
+                            {staff.name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || <Users className="h-8 w-8" />}
+                          </div>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#17344E]/70 via-transparent to-transparent" />
+                      <div className="absolute inset-x-4 bottom-4 text-xs font-bold uppercase tracking-wider text-[#E8BC70]">
+                        {categoryName}
                       </div>
                     </div>
-                  </div>
-                </div>
-              ))}
+                    <div className="p-5">
+                      <h3 className="font-serif text-xl font-bold text-[#17344E]">{staff.name}</h3>
+                      <p className="mt-1 text-sm font-semibold text-[#234E78]">{staff.designation}</p>
+                      {staff.department && (
+                        <p className="mt-1 text-sm text-[#646B73]">
+                          <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
+                        </p>
+                      )}
+                      <p className="mt-3 border-t border-gray-200 pt-3 text-xs text-[#646B73]">
+                        <strong>Qualification:</strong> {staff.qualification?.trim() || 'Not provided yet'}
+                      </p>
+                      <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-in-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+                        <div className="min-h-0 overflow-hidden">
+                          <p className="mt-3 border-t border-gray-200 pt-3 text-sm leading-relaxed text-[#646B73]">
+                            {staff.biography?.trim() || 'Biography will be added soon.'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ) : (
+                  <article
+                    key={staff._id}
+                    className="rounded-2xl border border-gray-200 bg-[#FAFAF7] p-6 shadow-sm transition-shadow hover:shadow-lg"
+                  >
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#C9A66B]">{categoryName}</p>
+                    <h3 className="mt-2 font-serif text-xl font-bold text-[#17344E]">{staff.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-[#234E78]">{staff.designation}</p>
+                    {staff.department && (
+                      <p className="mt-2 text-sm text-[#646B73]">
+                        <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
+                      </p>
+                    )}
+                    {staff.qualification && (
+                      <p className="mt-3 border-t border-gray-200 pt-3 text-xs text-[#646B73]">
+                        <strong>Qualification:</strong> {staff.qualification}
+                      </p>
+                    )}
+                    {staff.experience && <p className="mt-1 text-xs text-[#646B73]"><strong>Experience:</strong> {staff.experience}</p>}
+                    {staff.busNumber && <p className="mt-1 text-xs text-[#646B73]"><strong>Bus:</strong> {staff.busNumber}</p>}
+                    {staff.routeInfo && <p className="mt-1 text-xs text-[#646B73]"><strong>Route:</strong> {staff.routeInfo}</p>}
+                  </article>
+                );
+              })}
             </div>
           )}
         </Container>

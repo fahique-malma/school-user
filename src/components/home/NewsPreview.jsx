@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import Container from '../common/Container';
 import { newsData, eventsData } from '../../data/news';
-import eventImage from '../../assets/images/event.png';
+import eventImage from '../../assets/images/event.webp';
 
 export default function NewsPreview() {
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'news' | 'events'

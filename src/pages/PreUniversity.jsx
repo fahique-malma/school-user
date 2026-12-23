@@ -50,6 +50,7 @@ export default function PreUniversity() {
               <img
                 src={puDivImage}
                 alt="Stracey Memorial Pre-University College students and campus"
+                decoding="async"
                 className="w-full h-96 rounded-2xl object-cover shadow-xl border-4 border-white"
               />
             </div>

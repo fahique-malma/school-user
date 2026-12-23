@@ -1,36 +1,38 @@
-import React from 'react';
+import React, { lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
 
-// Public Pages
+// Home stays in the initial bundle for the fastest first paint.
 import Home from './pages/Home';
-import About from './pages/About';
-import Academics from './pages/Academics';
-import Nursery from './pages/Nursery';
-import PrimarySchool from './pages/PrimarySchool';
-import HighSchool from './pages/HighSchool';
-import PreUniversity from './pages/PreUniversity';
-import Admissions from './pages/Admissions';
-import AdmissionProcedure from './pages/AdmissionProcedure';
-import FeesStructure from './pages/FeesStructure';
-import AdmissionEnquiry from './pages/AdmissionEnquiry';
-import Careers from './pages/Careers';
-import Gallery from './pages/Gallery';
-import Activities from './pages/Activities';
-import Infrastructure from './pages/Infrastructure';
-import Events from './pages/Events';
-import News from './pages/News';
-import NewsDetail from './pages/NewsDetail';
-import Announcements from './pages/Announcements';
-import Calendar from './pages/Calendar';
-import StaffDirectory from './pages/StaffDirectory';
-import Achievements from './pages/Achievements';
-import AchievementCategory from './pages/AchievementCategory';
-import Alumni from './pages/Alumni';
-import Downloads from './pages/Downloads';
-import FAQs from './pages/FAQs';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
+
+// Secondary pages are split into separate chunks and loaded on demand.
+const About = lazy(() => import('./pages/About'));
+const Academics = lazy(() => import('./pages/Academics'));
+const Nursery = lazy(() => import('./pages/Nursery'));
+const PrimarySchool = lazy(() => import('./pages/PrimarySchool'));
+const HighSchool = lazy(() => import('./pages/HighSchool'));
+const PreUniversity = lazy(() => import('./pages/PreUniversity'));
+const Admissions = lazy(() => import('./pages/Admissions'));
+const AdmissionProcedure = lazy(() => import('./pages/AdmissionProcedure'));
+const FeesStructure = lazy(() => import('./pages/FeesStructure'));
+const AdmissionEnquiry = lazy(() => import('./pages/AdmissionEnquiry'));
+const Careers = lazy(() => import('./pages/Careers'));
+const Gallery = lazy(() => import('./pages/Gallery'));
+const Activities = lazy(() => import('./pages/Activities'));
+const Infrastructure = lazy(() => import('./pages/Infrastructure'));
+const Events = lazy(() => import('./pages/Events'));
+const News = lazy(() => import('./pages/News'));
+const NewsDetail = lazy(() => import('./pages/NewsDetail'));
+const Announcements = lazy(() => import('./pages/Announcements'));
+const Calendar = lazy(() => import('./pages/Calendar'));
+const StaffDirectory = lazy(() => import('./pages/StaffDirectory'));
+const Achievements = lazy(() => import('./pages/Achievements'));
+const AchievementCategory = lazy(() => import('./pages/AchievementCategory'));
+const Alumni = lazy(() => import('./pages/Alumni'));
+const Downloads = lazy(() => import('./pages/Downloads'));
+const FAQs = lazy(() => import('./pages/FAQs'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   return (

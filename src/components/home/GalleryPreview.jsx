@@ -3,9 +3,7 @@ import { ArrowRight, Image as ImageIcon } from 'lucide-react';
 import Container from '../common/Container';
 import SectionHeading from '../common/SectionHeading';
 import Button from '../common/Button';
-import api from '../../services/api';
-
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+import api, { API_BASE } from '../../services/api';
 
 export default function GalleryPreview() {
   const [previewItems, setPreviewItems] = useState([]);

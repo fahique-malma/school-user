@@ -3,9 +3,7 @@ import { Calendar, Trophy, Sparkles, BookOpen } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Container from '../components/common/Container';
 import Breadcrumb from '../components/common/Breadcrumb';
-import api from '../services/api';
-
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+import api, { API_BASE } from '../services/api';
 
 const CATEGORY_META = {
   academic: {

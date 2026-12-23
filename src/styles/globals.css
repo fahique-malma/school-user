@@ -23,6 +23,43 @@ body {
   overflow-x: hidden;
 }
 
+@keyframes announcement-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.announcement-marquee-track {
+  animation: announcement-marquee 36s linear infinite;
+}
+
+.announcement-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .announcement-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .announcement-marquee-group:not([aria-hidden="true"]) {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    white-space: normal;
+  }
+
+  .announcement-marquee-window {
+    overflow: visible;
+  }
+}
+
 h1, h2, h3, .font-editorial {
   font-family: var(--font-serif);
 }

@@ -9,11 +9,21 @@ const DIVISION_MAP = {
   nursery: 'Nursery',
   primary: 'Primary School (Class 1-7)',
   'high-school': 'High School (Class 8-10)',
-  pcmb: 'PUC Science (PCMB)',
-  pcmc: 'PUC Science (PCMC)',
-  ceba: 'PUC Commerce (CEBA)',
-  heba: 'PUC Commerce (HEBA)',
-  seba: 'PUC Commerce (SEBA)',
+  pcmb: 'I PUC Science (PCMB)',
+  pcmc: 'I PUC Science (PCMC)',
+  ceba: 'I PUC Commerce (CEBA)',
+  heba: 'I PUC Commerce (HEBA)',
+  seba: 'I PUC Commerce (SEBA)',
+  'i-puc-pcmb': 'I PUC Science (PCMB)',
+  'i-puc-pcmc': 'I PUC Science (PCMC)',
+  'i-puc-ceba': 'I PUC Commerce (CEBA)',
+  'i-puc-heba': 'I PUC Commerce (HEBA)',
+  'i-puc-seba': 'I PUC Commerce (SEBA)',
+  'ii-puc-pcmb': 'II PUC Science (PCMB)',
+  'ii-puc-pcmc': 'II PUC Science (PCMC)',
+  'ii-puc-ceba': 'II PUC Commerce (CEBA)',
+  'ii-puc-heba': 'II PUC Commerce (HEBA)',
+  'ii-puc-seba': 'II PUC Commerce (SEBA)',
 };
 
 export default function AdmissionEnquiryForm() {
@@ -169,11 +179,16 @@ export default function AdmissionEnquiryForm() {
               <option value="Nursery">Nursery / Kindergarten</option>
               <option value="Primary School (Class 1-7)">Primary School (Class 1 to 7)</option>
               <option value="High School (Class 8-10)">High School (Class 8 to 10 - SSLC)</option>
-              <option value="PUC Science (PCMB)">I PUC Science — PCMB</option>
-              <option value="PUC Science (PCMC)">I PUC Science — PCMC</option>
-              <option value="PUC Commerce (CEBA)">I PUC Commerce — CEBA</option>
-              <option value="PUC Commerce (HEBA)">I PUC Commerce — HEBA</option>
-              <option value="PUC Commerce (SEBA)">I PUC Commerce — SEBA</option>
+              <option value="I PUC Science (PCMB)">I PUC Science — PCMB</option>
+              <option value="I PUC Science (PCMC)">I PUC Science — PCMC</option>
+              <option value="I PUC Commerce (CEBA)">I PUC Commerce — CEBA</option>
+              <option value="I PUC Commerce (HEBA)">I PUC Commerce — HEBA</option>
+              <option value="I PUC Commerce (SEBA)">I PUC Commerce — SEBA</option>
+              <option value="II PUC Science (PCMB)">II PUC Science — PCMB</option>
+              <option value="II PUC Science (PCMC)">II PUC Science — PCMC</option>
+              <option value="II PUC Commerce (CEBA)">II PUC Commerce — CEBA</option>
+              <option value="II PUC Commerce (HEBA)">II PUC Commerce — HEBA</option>
+              <option value="II PUC Commerce (SEBA)">II PUC Commerce — SEBA</option>
             </select>
             {errors.applyingFor && (
               <span className="text-xs text-red-500 mt-1 block">{errors.applyingFor.message}</span>

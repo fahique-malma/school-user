@@ -1,10 +1,23 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, GraduationCap, Award, Wallet } from 'lucide-react';
-import heroImage from '../../assets/images/hero.png';
-import heroMobile from '../../assets/images/herom.png';
+import heroImage from '../../assets/images/hero.webp';
+import heroMobile from '../../assets/images/herom.webp';
+
+const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
 
 export default function Hero() {
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(DESKTOP_MEDIA_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+    const handleChange = (event) => setIsDesktop(event.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
   return (
     <>
       {/* =========================================================================
@@ -15,11 +28,17 @@ export default function Hero() {
           - Students visible on the right with no cropping or clipping
           ========================================================================= */}
       <section className="relative w-full overflow-hidden bg-[#17344E] h-[calc(100vh-122px)] max-h-[820px] hidden lg:flex items-center">
-        <img
-          src={heroImage}
-          alt="Stracey Memorial Students and Campus"
-          className="absolute inset-0 w-full h-full object-cover object-[right_center] xl:object-center pointer-events-none select-none"
-        />
+        {isDesktop && (
+          <img
+            src={heroImage}
+            alt="Stracey Memorial Students and Campus"
+            width="1774"
+            height="887"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[right_center] xl:object-center pointer-events-none select-none"
+          />
+        )}
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-12 xl:px-16 py-6">
           <div className="w-[48%] xl:w-[45%] flex flex-col justify-center space-y-4 xl:space-y-5">
@@ -48,13 +67,18 @@ export default function Hero() {
               For over six decades, we have nurtured young minds through education rooted in values, discipline, curiosity, and opportunity.
             </p>
 
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#C9A66B]/60 bg-[#17344E]/80 px-3 py-1.5 text-[#F4D28A] shadow-sm">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span className="text-[11px] font-extrabold tracking-[0.16em]">FAITH, TOIL, UNITY</span>
+            </div>
+
             {/* CTA Buttons */}
             <div className="flex items-center gap-3 pt-1">
               <Link
                 to="/admissions"
                 className="inline-flex items-center justify-center gap-2 h-[44px] px-6 rounded-[8px] text-[14px] font-bold text-[#17344E] bg-white hover:bg-gray-100 transition-all duration-200 shadow-md group cursor-pointer shrink-0"
               >
-                <span>Admissions Open 2026–27</span>
+                <span>Admissions Open 2027–28</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 stroke-[2.2]" />
               </Link>
 
@@ -100,11 +124,17 @@ export default function Hero() {
       <section className="lg:hidden relative w-full bg-[#00325E] overflow-hidden select-none min-h-[620px] xs:min-h-[710px] sm:min-h-[810px] flex flex-col justify-between">
 
         {/* Full-width complete background image */}
-        <img
-          src={heroMobile}
-          alt="Stracey Memorial Mobile Hero"
-          className="absolute inset-0 w-full h-full object-cover object-[center_top] pointer-events-none select-none"
-        />
+        {!isDesktop && (
+          <img
+            src={heroMobile}
+            alt="Stracey Memorial Mobile Hero"
+            width="900"
+            height="1197"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[center_top] pointer-events-none select-none"
+          />
+        )}
 
         {/* 
             Upper Content: Positioned comfortably inside the upper navy zone 
@@ -138,13 +168,18 @@ export default function Hero() {
               For over six decades, we have nurtured young minds through education rooted in values, discipline, curiosity, and opportunity.
             </p>
 
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A66B]/60 bg-[#17344E]/80 px-3 py-1.5 text-[#F4D28A] shadow-sm">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span className="text-[10px] xs:text-[11px] font-extrabold tracking-[0.14em]">FAITH, TOIL, UNITY</span>
+            </div>
+
             {/* Action Buttons: Stacked with comfortable touch height */}
             <div className="flex flex-col gap-2.5 pt-1.5 sm:pt-2 w-full max-w-[320px]">
               <Link
                 to="/admissions"
                 className="w-full inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-[10px] text-[13.5px] xs:text-[14px] font-bold text-[#17344E] bg-white hover:bg-gray-100 shadow-md transition-all active:scale-98"
               >
-                <span>Admissions Open 2026–27</span>
+                <span>Admissions Open 2027–28</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 stroke-[2.2]" />
               </Link>
 
