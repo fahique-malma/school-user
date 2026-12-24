@@ -152,7 +152,7 @@ export default function Footer() {
               <li>
                 <Link to="/admissions" className="hover:text-[#C9A66B] transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-[#C9A66B]" />
-                  <span>Admission Procedure</span>
+                  <span>Admission Information</span>
                 </Link>
               </li>
               <li>

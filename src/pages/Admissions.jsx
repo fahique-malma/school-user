@@ -66,8 +66,8 @@ export default function Admissions() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-4">
-                <Button to="/admission-procedure" variant="primary" icon={ArrowRight}>
-                  View Detailed Rules
+                <Button to="/eligibility" variant="primary" icon={ArrowRight}>
+                  View Eligibility
                 </Button>
                 <Button to="/downloads" variant="outline" icon={Download}>
                   Download Application PDF

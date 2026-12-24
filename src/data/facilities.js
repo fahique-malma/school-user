@@ -1,6 +1,7 @@
 import computerScienceLabImage from "../assets/images/computer-science-lab.webp";
 import scienceLabPracticalImage from "../assets/images/science-lab-practical.webp";
 import scienceLabChemistryImage from "../assets/images/science-lab-chemistry.webp";
+import athleticsCourtImage from "../assets/images/athletics-court.webp";
 
 export const facilitiesData = [
   {
@@ -28,7 +29,7 @@ export const facilitiesData = [
     id: "sports-court",
     title: "Basketball, Badminton & Throwball Courts",
     category: "Athletics",
-    image: "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: athleticsCourtImage,
     description: "Dedicated open-air sports courts for team coaching, annual athletic tournaments, inter-school tournaments, and morning drills."
   },
   {

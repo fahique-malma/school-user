@@ -14,6 +14,15 @@ const getCategoryDisplayName = (name) =>
 const getStaffDetailsDisplayName = (name) =>
   name?.trim().toLowerCase() === 'school leadership' ? 'Staff' : name;
 
+const isSchoolLeadership = (staff) => {
+  const department = String(staff?.department || '').trim().toLowerCase();
+  const designation = String(staff?.designation || '').trim().toLowerCase();
+  return (
+    department === 'school leadership' ||
+    ['principal', 'head master', 'headmaster', 'head mistress', 'headmistress'].includes(designation)
+  );
+};
+
 const isCommitteeCategoryName = (category) => isCommitteeCategory(category.name);
 
 export default function StaffDirectory() {
@@ -37,30 +46,156 @@ export default function StaffDirectory() {
       .finally(() => setLoading(false));
   }, []);
 
-  const visibleCategories = categories.some(isCommitteeCategoryName)
-    ? categories
-    : [{ _id: 'management-committee', name: 'Management Committee' }, ...categories];
+  const visibleCategories = [
+    { _id: 'all-staff', name: 'All Staff' },
+    ...(categories.some(isCommitteeCategoryName)
+      ? categories
+      : [{ _id: 'management-committee', name: 'Management Committee' }, ...categories]),
+  ];
   const categoryNameById = new Map(
     categories.map((category) => [String(category._id), getCategoryDisplayName(category.name)])
   );
 
-  const filteredStaff = staffList.filter((s) => {
-    const categoryId = String(s.category?._id || s.category || '');
-    const categoryName = categoryNameById.get(categoryId) || getCategoryDisplayName(s.section) || '';
-    const matchesCat =
-      selectedCat === 'management-committee'
-        ? isCommitteeCategory(categoryName)
-        : categoryId === selectedCat;
-    const q = search.toLowerCase();
-    const matchesSearch =
-      !q ||
-      s.name?.toLowerCase().includes(q) ||
-      s.designation?.toLowerCase().includes(q) ||
-      s.department?.toLowerCase().includes(q) ||
-      s.institution?.toLowerCase().includes(q) ||
-      categoryName.toLowerCase().includes(q);
-    return matchesCat && matchesSearch;
-  });
+  const selectedCategoryName = categoryNameById.get(String(selectedCat)) || '';
+  const isAllStaffView = selectedCat === 'all-staff';
+  const isCommitteeView =
+    selectedCat === 'management-committee' || isCommitteeCategory(selectedCategoryName);
+
+  const filteredStaff = staffList
+    .map((staff, index) => {
+      const categoryId = String(staff.category?._id || staff.category || '');
+      const categoryName = categoryNameById.get(categoryId) || getCategoryDisplayName(staff.section) || '';
+      return { staff, categoryId, categoryName, index };
+    })
+    .filter(({ staff, categoryId, categoryName }) => {
+      const matchesCat =
+        selectedCat === 'all-staff'
+          ? true
+          : selectedCat === 'management-committee'
+            ? isCommitteeCategory(categoryName)
+            : categoryId === selectedCat;
+      const q = search.toLowerCase();
+      const matchesSearch =
+        !q ||
+        staff.name?.toLowerCase().includes(q) ||
+        staff.designation?.toLowerCase().includes(q) ||
+        staff.department?.toLowerCase().includes(q) ||
+        staff.institution?.toLowerCase().includes(q) ||
+        categoryName.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    })
+    .sort((a, b) => {
+      if (selectedCat === 'all-staff' || isCommitteeView) {
+        const getRank = (entry) => {
+          if (isCommitteeCategory(entry.categoryName) && !isSchoolLeadership(entry.staff)) return 0;
+          if (isSchoolLeadership(entry.staff)) return 1;
+          return 2;
+        };
+        const rankDiff = getRank(a) - getRank(b);
+        if (rankDiff !== 0) return rankDiff;
+      }
+      return a.index - b.index;
+    })
+    .map(({ staff }) => staff);
+
+  const getStaffCategoryName = (staff) => {
+    const categoryId = String(staff.category?._id || staff.category || '');
+    return categoryNameById.get(categoryId) || getCategoryDisplayName(staff.section) || '';
+  };
+
+  const committeeStaff = isAllStaffView
+    ? filteredStaff.filter((staff) => isCommitteeCategory(getStaffCategoryName(staff)))
+    : [];
+  const otherStaff = isAllStaffView
+    ? filteredStaff.filter((staff) => !isCommitteeCategory(getStaffCategoryName(staff)))
+    : [];
+  const showAllStaffBreak =
+    isAllStaffView && committeeStaff.length > 0 && otherStaff.length > 0;
+
+  const renderStaffCard = (staff) => {
+    const categoryName = getStaffCategoryName(staff);
+    const isCommittee = isCommitteeCategory(categoryName);
+    const biography = staff.biography?.trim();
+
+    return isCommittee ? (
+      <article
+        key={staff._id}
+        tabIndex={0}
+        className="group rounded-2xl border border-gray-200 bg-[#FAFAF7] shadow-sm transition-shadow duration-300 hover:shadow-xl focus-within:shadow-xl"
+      >
+        <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-100 to-slate-300">
+          {staff.hasImage ? (
+            <img
+              src={imageUrl(`/staff/${staff._id}/image`, {
+                width: 480,
+                version: staff.updatedAt,
+              })}
+              alt={staff.name}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-[#234E78] text-3xl font-bold text-white shadow-lg">
+                {staff.name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || <Users className="h-8 w-8" />}
+              </div>
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#17344E]/70 via-transparent to-transparent" />
+          <div className="absolute inset-x-4 bottom-4 text-xs font-bold uppercase tracking-wider text-[#E8BC70]">
+            {categoryName}
+          </div>
+        </div>
+        <div className="p-5">
+          <h3 className="font-serif text-xl font-bold text-[#17344E]">{staff.name}</h3>
+          <p className="mt-1 text-sm font-semibold text-[#234E78]">{staff.designation}</p>
+          {staff.department && (
+            <p className="mt-1 text-sm text-[#646B73]">
+              <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
+            </p>
+          )}
+          {biography && (
+            <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-in-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+              <div className="min-h-0 overflow-hidden">
+                <p className="mt-3 border-t border-gray-200 pt-3 text-sm leading-relaxed text-[#646B73]">
+                  {biography}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </article>
+    ) : (
+      <article
+        key={staff._id}
+        className="rounded-2xl border border-gray-200 bg-[#FAFAF7] p-6 shadow-sm transition-shadow hover:shadow-lg"
+      >
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#C9A66B]">{categoryName}</p>
+        <h3 className="mt-2 font-serif text-xl font-bold text-[#17344E]">{staff.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-[#234E78]">{staff.designation}</p>
+        {staff.department && (
+          <p className="mt-2 text-sm text-[#646B73]">
+            <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
+          </p>
+        )}
+        {staff.qualification && (
+          <p className="mt-3 border-t border-gray-200 pt-3 text-xs text-[#646B73]">
+            <strong>Qualification:</strong> {staff.qualification}
+          </p>
+        )}
+        {staff.experience && <p className="mt-1 text-xs text-[#646B73]"><strong>Experience:</strong> {staff.experience}</p>}
+        {staff.busNumber && <p className="mt-1 text-xs text-[#646B73]"><strong>Bus:</strong> {staff.busNumber}</p>}
+        {staff.routeInfo && <p className="mt-1 text-xs text-[#646B73]"><strong>Route:</strong> {staff.routeInfo}</p>}
+      </article>
+    );
+  };
+
+  const renderStaffGrid = (list) => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {list.map(renderStaffCard)}
+    </div>
+  );
 
   return (
     <div>
@@ -116,86 +251,20 @@ export default function StaffDirectory() {
               <Users className="w-9 h-9 text-[#C9A66B] mx-auto mb-2" />
               <p className="text-sm font-medium">No staff members found.</p>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredStaff.map((staff) => {
-                const categoryId = String(staff.category?._id || staff.category || '');
-                const categoryName =
-                  categoryNameById.get(categoryId) || getCategoryDisplayName(staff.section) || '';
-                const isCommittee = isCommitteeCategory(categoryName);
+          ) : showAllStaffBreak ? (
+            <div className="space-y-10">
+              {renderStaffGrid(committeeStaff)}
 
-                return isCommittee ? (
-                  <article
-                    key={staff._id}
-                    tabIndex={0}
-                    className="group rounded-2xl border border-gray-200 bg-[#FAFAF7] shadow-sm transition-shadow duration-300 hover:shadow-xl focus-within:shadow-xl"
-                  >
-                    <div className="relative h-72 overflow-hidden bg-gradient-to-br from-slate-100 to-slate-300">
-                      {staff.hasImage ? (
-                        <img
-                          src={imageUrl(`/staff/${staff._id}/image`, {
-                            width: 480,
-                            version: staff.updatedAt,
-                          })}
-                          alt={staff.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center">
-                          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-[#234E78] text-3xl font-bold text-white shadow-lg">
-                            {staff.name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || <Users className="h-8 w-8" />}
-                          </div>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#17344E]/70 via-transparent to-transparent" />
-                      <div className="absolute inset-x-4 bottom-4 text-xs font-bold uppercase tracking-wider text-[#E8BC70]">
-                        {categoryName}
-                      </div>
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-serif text-xl font-bold text-[#17344E]">{staff.name}</h3>
-                      <p className="mt-1 text-sm font-semibold text-[#234E78]">{staff.designation}</p>
-                      {staff.department && (
-                        <p className="mt-1 text-sm text-[#646B73]">
-                          <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
-                        </p>
-                      )}
-                      <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-in-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
-                        <div className="min-h-0 overflow-hidden">
-                          <p className="mt-3 border-t border-gray-200 pt-3 text-sm leading-relaxed text-[#646B73]">
-                            {staff.biography?.trim() || 'Biography will be added soon.'}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                ) : (
-                  <article
-                    key={staff._id}
-                    className="rounded-2xl border border-gray-200 bg-[#FAFAF7] p-6 shadow-sm transition-shadow hover:shadow-lg"
-                  >
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#C9A66B]">{categoryName}</p>
-                    <h3 className="mt-2 font-serif text-xl font-bold text-[#17344E]">{staff.name}</h3>
-                    <p className="mt-1 text-sm font-semibold text-[#234E78]">{staff.designation}</p>
-                    {staff.department && (
-                      <p className="mt-2 text-sm text-[#646B73]">
-                        <strong>Department:</strong> {getStaffDetailsDisplayName(staff.department)}
-                      </p>
-                    )}
-                    {staff.qualification && (
-                      <p className="mt-3 border-t border-gray-200 pt-3 text-xs text-[#646B73]">
-                        <strong>Qualification:</strong> {staff.qualification}
-                      </p>
-                    )}
-                    {staff.experience && <p className="mt-1 text-xs text-[#646B73]"><strong>Experience:</strong> {staff.experience}</p>}
-                    {staff.busNumber && <p className="mt-1 text-xs text-[#646B73]"><strong>Bus:</strong> {staff.busNumber}</p>}
-                    {staff.routeInfo && <p className="mt-1 text-xs text-[#646B73]"><strong>Route:</strong> {staff.routeInfo}</p>}
-                  </article>
-                );
-              })}
+              <div className="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#C9A66B]/60 sm:w-36" />
+                <span className="h-2.5 w-2.5 rotate-45 border border-[#C9A66B] bg-[#C9A66B]/20" />
+                <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#C9A66B]/60 sm:w-36" />
+              </div>
+
+              {renderStaffGrid(otherStaff)}
             </div>
+          ) : (
+            renderStaffGrid(filteredStaff)
           )}
         </Container>
       </div>

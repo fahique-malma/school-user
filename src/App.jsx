@@ -13,7 +13,7 @@ const PrimarySchool = lazy(() => import('./pages/PrimarySchool'));
 const HighSchool = lazy(() => import('./pages/HighSchool'));
 const PreUniversity = lazy(() => import('./pages/PreUniversity'));
 const Admissions = lazy(() => import('./pages/Admissions'));
-const AdmissionProcedure = lazy(() => import('./pages/AdmissionProcedure'));
+const AdmissionEligibility = lazy(() => import('./pages/AdmissionEligibility'));
 const FeesStructure = lazy(() => import('./pages/FeesStructure'));
 const AdmissionEnquiry = lazy(() => import('./pages/AdmissionEnquiry'));
 const Careers = lazy(() => import('./pages/Careers'));
@@ -56,7 +56,8 @@ export default function App() {
         
         {/* Admissions Section */}
         <Route path="admissions" element={<Admissions />} />
-        <Route path="admission-procedure" element={<AdmissionProcedure />} />
+        <Route path="eligibility" element={<AdmissionEligibility />} />
+        <Route path="admission-procedure" element={<Navigate to="/eligibility" replace />} />
         <Route path="fees-structure" element={<FeesStructure />} />
         <Route path="admission-enquiry" element={<AdmissionEnquiry />} />
         

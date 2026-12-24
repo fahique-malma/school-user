@@ -174,13 +174,13 @@ export default function AdmissionsCTA() {
                 <ArrowRight className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1 transition-transform" />
               </Link>
 
-              {/* Secondary: Admission Procedure & Rules */}
+              {/* Secondary: Admission Information & Rules */}
               <Link
                 to="/admissions"
                 className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-[12px] bg-white hover:bg-[#F0F4F8] text-[#16324F] font-bold text-[14.5px] border border-[#16324F] transition-all duration-300 transform active:scale-98"
               >
                 <BookOpen className="w-4 h-4 stroke-[2.2]" />
-                <span>Admission Procedure & Rules</span>
+                <span>Admission Information & Rules</span>
               </Link>
 
             </div>

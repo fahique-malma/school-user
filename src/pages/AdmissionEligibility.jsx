@@ -7,7 +7,7 @@ import Button from '../components/common/Button';
 import api from '../services/api';
 import { CheckCircle2, FileText, AlertCircle, ArrowRight } from 'lucide-react';
 
-export default function AdmissionProcedure() {
+export default function AdmissionEligibility() {
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -37,12 +37,12 @@ export default function AdmissionProcedure() {
   return (
     <div>
       <PageBanner
-        eyebrow="Rules & Regulations"
-        title="Admission Procedure & Eligibility"
-        subtitle="Essential guidelines, eligibility criteria, and required documentation for admissions to Stracey Memorial."
+        eyebrow="Eligibility Criteria"
+        title="Admission Eligibility"
+        subtitle="Essential eligibility criteria and required documentation for admissions to Stracey Memorial."
       />
 
-      <Breadcrumb items={[{ label: 'Admissions', to: '/admissions' }, { label: 'Procedure & Eligibility' }]} />
+      <Breadcrumb items={[{ label: 'Admissions', to: '/admissions' }, { label: 'Eligibility' }]} />
 
       <div className="py-16 bg-white">
         <Container>

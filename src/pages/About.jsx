@@ -8,6 +8,7 @@ import Button from '../components/common/Button';
 import ChronicleTimeline from '../components/common/ChronicleTimeline';
 import VisionMissionSection from '../components/common/VisionMissionSection';
 import AchievementsSection from '../components/common/AchievementsSection';
+import LeadershipTransition from '../components/common/LeadershipTransition';
 import { principalMessage, schoolLeadershipMessages } from '../data/institution';
 import campusPhoto from '../assets/images/school.webp';
 import {
@@ -329,14 +330,22 @@ export default function About() {
         </Container>
       </section>
 
+      <LeadershipTransition from="#F8FAFC" to="#FFFFFF" />
+
       {schoolLeadershipMessages.map((message, index) => (
-        <section
-          id={message.id}
-          key={message.id}
-          className={`scroll-mt-24 py-16 sm:py-20 lg:py-24 ${
-            index % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F3]'
-          }`}
-        >
+        <React.Fragment key={message.id}>
+          {index > 0 && (
+            <LeadershipTransition
+              from={index % 2 === 1 ? '#FFFFFF' : '#FAF8F3'}
+              to={index % 2 === 1 ? '#FAF8F3' : '#FFFFFF'}
+            />
+          )}
+          <section
+            id={message.id}
+            className={`scroll-mt-24 py-16 sm:py-20 lg:py-24 ${
+              index % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F3]'
+            }`}
+          >
           <Container className="max-w-[1240px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-8 space-y-5">
@@ -357,14 +366,16 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 bg-[#FAFAF7] rounded-2xl p-6 border border-gray-200 text-center space-y-4 shadow-sm">
-                <img
-                  src={message.image}
-                  alt={message.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full aspect-[4/3] rounded-2xl object-cover border-4 border-[#C9A66B] shadow-md"
-                />
+              <div className="group lg:col-span-4 bg-[#FAFAF7] rounded-2xl p-6 border border-gray-200 text-center space-y-4 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg">
+                <div className="overflow-hidden rounded-2xl border-4 border-[#C9A66B] shadow-md">
+                  <img
+                    src={message.image}
+                    alt={message.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
                 <div>
                   <h2 className="font-serif text-2xl font-bold text-[#17344E]">{message.name}</h2>
                   <p className="text-xs font-bold text-[#C9A66B] uppercase tracking-wider mt-1">
@@ -376,6 +387,7 @@ export default function About() {
             </div>
           </Container>
         </section>
+        </React.Fragment>
       ))}
 
     </div>

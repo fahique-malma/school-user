@@ -17,8 +17,7 @@ export const navigationLinks = [
     path: "/admissions",
     dropdown: [
       { label: "Admission Information", path: "/admissions" },
-      { label: "Admission Procedure", path: "/admission-procedure" },
-      { label: "Eligibility", path: "/admission-procedure" },
+      { label: "Eligibility", path: "/eligibility" },
       { label: "Fees Structure", path: "/fees-structure" }
     ]
   },
@@ -42,5 +41,6 @@ export const navigationLinks = [
       { label: "Calendar", path: "/calendar" }
     ]
   },
+  { label: "Staff", path: "/staff" },
   { label: "Contact", path: "/contact" }
 ];

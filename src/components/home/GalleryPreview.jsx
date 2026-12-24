@@ -11,17 +11,39 @@ export default function GalleryPreview() {
 
   useEffect(() => {
     let mounted = true;
-    api
-      .get('/gallery', { params: { page: 1, limit: 6 } })
-      .then((res) => {
-        if (mounted && res.data?.success) {
-          setPreviewItems(res.data.data || []);
+
+    const loadPreview = async () => {
+      try {
+        let items = [];
+
+        try {
+          const featuredRes = await api.get('/gallery', {
+            params: { featured: 'true', page: 1, limit: 9 },
+          });
+          if (featuredRes.data?.success) {
+            items = featuredRes.data.data || [];
+          }
+        } catch {
+          items = [];
         }
-      })
-      .catch(() => {})
-      .finally(() => {
+
+        // Keep the section populated until an admin marks photos as featured.
+        if (items.length === 0 && mounted) {
+          const fallbackRes = await api.get('/gallery', { params: { page: 1, limit: 9 } });
+          if (fallbackRes.data?.success) {
+            items = fallbackRes.data.data || [];
+          }
+        }
+
+        if (mounted) setPreviewItems(items);
+      } catch {
+        // Leave existing preview items untouched on failure.
+      } finally {
         if (mounted) setLoading(false);
-      });
+      }
+    };
+
+    loadPreview();
     return () => {
       mounted = false;
     };
@@ -92,7 +114,7 @@ export default function GalleryPreview() {
 
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 6 }).map((_, idx) => (
+            {Array.from({ length: 9 }).map((_, idx) => (
               <div key={idx} className="rounded-2xl bg-gray-200/70 aspect-[4/3] animate-pulse" />
             ))}
           </div>
