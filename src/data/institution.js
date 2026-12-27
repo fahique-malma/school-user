@@ -1,5 +1,6 @@
 import headmasterImage from "../assets/images/headmaster-umesha.webp";
 import headmistressImage from "../assets/images/headmistress-indumathi.webp";
+import secretaryImage from "../assets/images/secretary-kribanandan.webp";
 
 export const institutionInfo = {
   name: "Stracey Memorial Education Society",
@@ -34,6 +35,28 @@ export const institutionInfo = {
     youtube: "https://youtube.com",
     linkedin: "https://linkedin.com"
   }
+};
+
+export const secretaryMessage = {
+  title: "Building on Our Legacy, Preparing for Tomorrow",
+  name: "Dr. S.A. Kribanandan",
+  qualification: "",
+  designation: "Secretary, Stracey Memorial Education Society",
+  image: secretaryImage,
+  highlights: [
+    "Guiding the Society's Educational Vision",
+    "Committed to Value-Based Education",
+    "Serving the Community Since 1964"
+  ],
+  message: [
+    "Greetings from the Secretary's Desk. It is my privilege to welcome you to Stracey Memorial Education Society, an institution whose story has been shaped by vision, dedication, and a deep commitment to the children of Bengaluru.",
+    "Since its founding in 1964 by Late Mr. Ralph Stracey (ICS Retd.), our Society has grown from a single student to a composite institution serving learners from Nursery through Pre-University. Throughout this journey, our guiding principle has remained unchanged: to provide accessible, value-based education that nurtures the mind, heart, and character of every student.",
+    "As we build on this rich heritage, we continue to invest in our faculty, learning resources, and campus environment so that every child receives the care, encouragement, and opportunities they deserve. I am deeply grateful to our parents, teachers, management members, and alumni for their continued trust and support."
+  ],
+  signature: [
+    "Dr. S.A. Kribanandan",
+    "Secretary, Stracey Memorial Education Society"
+  ]
 };
 
 export const principalMessage = {

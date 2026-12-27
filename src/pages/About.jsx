@@ -9,7 +9,7 @@ import ChronicleTimeline from '../components/common/ChronicleTimeline';
 import VisionMissionSection from '../components/common/VisionMissionSection';
 import AchievementsSection from '../components/common/AchievementsSection';
 import LeadershipTransition from '../components/common/LeadershipTransition';
-import { principalMessage, schoolLeadershipMessages } from '../data/institution';
+import { principalMessage, secretaryMessage, schoolLeadershipMessages } from '../data/institution';
 import campusPhoto from '../assets/images/school.webp';
 import {
   ArrowRight,
@@ -241,6 +241,100 @@ export default function About() {
 
       {/* Achievements of the Society Section */}
       <AchievementsSection />
+
+      <section id="secretary-message" className="scroll-mt-24 py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden select-none">
+
+        {/* ==================== BACKGROUND DECORATIONS ==================== */}
+
+        {/* 1. Faded campus building silhouette positioned toward the left side */}
+        <div className="absolute top-0 left-0 w-full sm:w-[64%] lg:w-[54%] h-[380px] sm:h-[480px] lg:h-[540px] pointer-events-none overflow-hidden opacity-[0.10] mix-blend-multiply">
+          <img
+            src={campusPhoto}
+            alt="Stracey Memorial Campus Silhouette"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top filter contrast-125"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/55 to-white" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white" />
+        </div>
+
+        {/* 2. Subtle foliage detail in the upper-left area */}
+        <div className="absolute -top-8 -left-8 w-44 sm:w-56 h-44 sm:h-56 pointer-events-none opacity-30 sm:opacity-40 scale-x-[-1]">
+          <svg viewBox="0 0 200 200" fill="none" className="w-full h-full">
+            <path d="M200,0 Q140,20 120,60 Q100,100 160,120 Q200,100 200,0 Z" fill="#2E6F40" fillOpacity="0.4" />
+            <path d="M180,0 Q110,40 100,90 Q110,140 170,130 Q190,80 180,0 Z" fill="#408253" fillOpacity="0.3" />
+          </svg>
+        </div>
+
+        {/* 3. Soft ambient gold and navy glows */}
+        <div className="absolute top-1/4 right-10 w-96 h-96 bg-gradient-to-br from-[#E7C47A]/12 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-gradient-to-tr from-[#16324F]/8 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
+
+        <Container className="relative z-10">
+          <SectionHeading
+            badge="Institutional Leadership"
+            primaryPart="Secretary's"
+            highlightPart="Message"
+            subtitle="A message of vision and commitment from the Secretary's Desk."
+            centered
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-10">
+            {/* Text Message - Left */}
+            <div className="order-2 lg:order-1 lg:col-span-8 space-y-6">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#234E78] bg-[#234E78]/10 px-3 py-1 rounded-full">
+                <Quote className="w-3.5 h-3.5" />
+                <span>Secretary&apos;s Desk</span>
+              </div>
+              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#17344E] leading-tight">
+                {secretaryMessage.title}
+              </h3>
+              <div className="space-y-4 text-base text-[#646B73] leading-relaxed">
+                {secretaryMessage.message.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="space-y-1 text-sm text-[#646B73]">
+                <p className="font-semibold text-[#17344E]">Warm regards,</p>
+                {secretaryMessage.signature.map((line, index) => (
+                  <p key={index}>{line}</p>
+                ))}
+              </div>
+              <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center gap-4">
+                <Button to="/admissions" variant="primary" icon={ArrowRight}>Explore Admissions</Button>
+                <Button to="/staff" variant="outline">Meet Our Team</Button>
+              </div>
+            </div>
+
+            {/* Image Card - Right */}
+            <div className="order-1 lg:order-2 lg:col-span-4 bg-[#FAFAF7] rounded-2xl p-6 border border-gray-200 text-center space-y-4 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg">
+              <img
+                src={secretaryMessage.image}
+                alt={secretaryMessage.name}
+                loading="lazy"
+                decoding="async"
+                className="w-48 h-48 mx-auto rounded-2xl object-cover object-top border-4 border-[#C9A66B] shadow-md"
+              />
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-[#17344E]">{secretaryMessage.name}</h3>
+                {secretaryMessage.qualification && (
+                  <p className="text-xs font-bold text-[#C9A66B] uppercase tracking-wider mt-1">{secretaryMessage.qualification}</p>
+                )}
+                <p className="text-xs text-[#234E78] font-semibold mt-1">{secretaryMessage.designation}</p>
+              </div>
+              <div className="pt-4 border-t border-gray-200 text-left text-xs space-y-2 text-[#646B73]">
+                {secretaryMessage.highlights.map((highlight, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#547D68]" />
+                    <span>{highlight}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
 
       <section id="principal-message" className="scroll-mt-24 py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] relative overflow-hidden select-none">
         
