@@ -29,72 +29,47 @@ body {
   }
 }
 
-@keyframes leadership-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes leadership-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes leadership-pulse-ring {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 0.8;
-  }
-}
-
-@keyframes leadership-shimmer {
+@keyframes leadership-beam {
   0% {
-    transform: translateX(-200%);
+    transform: translateX(-120%);
     opacity: 0;
   }
-  20% {
+  15% {
     opacity: 1;
   }
-  80% {
+  85% {
     opacity: 1;
   }
   100% {
-    transform: translateX(500%);
+    transform: translateX(320%);
     opacity: 0;
   }
 }
 
-.leadership-orbit {
-  animation: leadership-orbit 22s linear infinite;
-  transform-origin: center;
+@keyframes leadership-diamond-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(201, 166, 107, 0.35), 0 0 0 0 rgba(201, 166, 107, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(201, 166, 107, 0.6), 0 0 0 5px rgba(201, 166, 107, 0.08);
+  }
 }
 
-.leadership-float {
-  animation: leadership-float 4.8s ease-in-out infinite;
+.leadership-beam {
+  animation: leadership-beam 3.6s ease-in-out infinite;
 }
 
-.leadership-pulse-ring {
-  animation: leadership-pulse-ring 4.2s ease-in-out infinite;
+.leadership-beam-reverse {
+  animation: leadership-beam 4.2s ease-in-out infinite reverse;
 }
 
-.leadership-shimmer {
-  animation: leadership-shimmer 3.8s ease-in-out infinite;
-}
-
-.leadership-shimmer-reverse {
-  animation: leadership-shimmer 4.4s ease-in-out infinite reverse;
+.leadership-diamond {
+  animation: leadership-diamond-glow 3.2s ease-in-out infinite;
 }
 
 .announcement-marquee-track {
-  animation: announcement-marquee 36s linear infinite;
+  /* 4 copies per half at 36s per copy keeps a constant, seamless scroll speed */
+  animation: announcement-marquee 144s linear infinite;
 }
 
 .announcement-marquee-track:hover {
@@ -102,16 +77,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leadership-orbit,
-  .leadership-float,
-  .leadership-pulse-ring,
-  .leadership-shimmer,
-  .leadership-shimmer-reverse {
+  .leadership-beam,
+  .leadership-beam-reverse,
+  .leadership-diamond {
     animation: none;
   }
 
-  .leadership-shimmer,
-  .leadership-shimmer-reverse {
+  .leadership-beam,
+  .leadership-beam-reverse {
     opacity: 0;
   }
 }

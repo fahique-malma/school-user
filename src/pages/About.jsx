@@ -380,7 +380,7 @@ export default function About() {
                 alt={principalMessage.name}
                 loading="lazy"
                 decoding="async"
-                className="w-48 h-48 mx-auto rounded-2xl object-cover border-4 border-[#C9A66B] shadow-md"
+                className="w-full aspect-[4/3] mx-auto rounded-2xl object-cover object-center border-4 border-[#C9A66B] shadow-md"
               />
               <div>
                 <h3 className="font-serif text-2xl font-bold text-[#17344E]">{principalMessage.name}</h3>
@@ -410,11 +410,33 @@ export default function About() {
               <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#17344E] leading-tight">
                 {principalMessage.title}
               </h3>
+              {principalMessage.quote && (
+                <blockquote className="relative rounded-2xl border border-[#C9A66B]/35 bg-white/85 p-5 sm:p-6 shadow-2xs">
+                  <Quote className="absolute right-4 top-4 h-9 w-9 text-[#C9A66B]/20" aria-hidden="true" />
+                  <p className="font-serif text-xl sm:text-2xl font-semibold text-[#17344E] leading-snug">
+                    {principalMessage.quote.sanskrit}
+                  </p>
+                  <p className="mt-2 text-sm italic text-[#234E78]">
+                    {principalMessage.quote.transliteration}
+                  </p>
+                  <p className="mt-3 text-sm sm:text-base text-[#646B73] leading-relaxed">
+                    {principalMessage.quote.translation}
+                  </p>
+                </blockquote>
+              )}
               <div className="space-y-4 text-base text-[#646B73] leading-relaxed">
                 {principalMessage.message.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
+              {principalMessage.closing && (
+                <div className="space-y-1 text-sm text-[#646B73]">
+                  <p className="font-semibold text-[#17344E]">{principalMessage.closing}</p>
+                  {principalMessage.signature?.map((line, index) => (
+                    <p key={index} className={index === 0 ? 'font-semibold text-[#17344E]' : undefined}>{line}</p>
+                  ))}
+                </div>
+              )}
               <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center gap-4">
                 <Button to="/admissions" variant="primary" icon={ArrowRight}>Explore Admissions</Button>
                 <Button to="/pre-university" variant="outline">Pre-University Courses</Button>

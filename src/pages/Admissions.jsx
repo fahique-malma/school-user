@@ -26,7 +26,7 @@ export default function Admissions() {
               <SectionHeading
                 badge="Your Child's Journey"
                 title="Inclusive, Transparent & Merit-Driven Admissions"
-                subtitle="We welcome applications for Nursery, Primary School, High School (SSLC), and I PUC."
+                subtitle="We welcome applications for Nursery, Primary School, High School (SSLC), I PUC, and II PUC."
               />
 
               <div className="space-y-4 text-sm sm:text-base text-[#646B73] leading-relaxed">
@@ -34,7 +34,7 @@ export default function Admissions() {
                   Stracey Memorial operates on an inclusive, open-admission philosophy upholding moderate fees, ensuring deserving students from across the city can benefit from structured education in central Bengaluru.
                 </p>
                 <p>
-                  Admissions for 1st PUC commence promptly upon announcement of the Karnataka SSLC and 10th standard board results in May/June. Early pre-registration and nursery/primary applications are open year-round.
+                  Admissions for I PUC commence promptly upon announcement of the Karnataka SSLC and 10th standard board results in May/June, while II PUC admissions are offered based on availability of seats and previous academic records. Early pre-registration and nursery/primary applications are open year-round.
                 </p>
               </div>
 

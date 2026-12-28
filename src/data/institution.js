@@ -1,6 +1,7 @@
 import headmasterImage from "../assets/images/headmaster-umesha.webp";
 import headmistressImage from "../assets/images/headmistress-indumathi.webp";
 import secretaryImage from "../assets/images/secretary-kribanandan.webp";
+import principalImage from "../assets/images/principal-ravindra-kumar.webp";
 
 export const institutionInfo = {
   name: "Stracey Memorial Education Society",
@@ -61,14 +62,25 @@ export const secretaryMessage = {
 
 export const principalMessage = {
   title: "A Tradition of Values, Discipline, and Holistic Opportunity",
-  name: "Prof. Ravindra Kumar V.R.",
+  name: "Prof. Ravindra Kumar V R",
   qualification: "M.Sc., B.Ed., M.Phil.",
-  designation: "Principal, Stracey Memorial Composite PU College",
-  image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=600",
+  designation: "Principal, Stracey Memorial Composite P U College",
+  image: principalImage,
+  quote: {
+    sanskrit: "“विद्या ददाति विनयं विनयाद् याति पात्रताम्।”",
+    transliteration: "Vidya Dadati Vinayam Vinayad Yati Patratam",
+    translation: "Knowledge gives humility, humility builds character, and character leads to true success."
+  },
   message: [
-    "Welcome to Stracey Memorial Education Society. Since our humble beginnings in July 1964 with a single pupil founded by Late Mr. Ralph Stracey (ICS Retd.) in filial tribute to his parents, Stracey has stood as a beacon of affordable, values-driven education in the heart of Bengaluru Cantonment.",
-    "Our composite campus nurtures each learner from their earliest kindergarten moments through the decisive pre-university board examinations. We prioritize individual attention, disciplined conduct, rigorous state-board curricula, and an expansive co-curricular ecosystem spanning sciences, athletics, arts, and civic service.",
-    "We invite parents and prospective students to join a warm educational community where each young mind is empowered with confidence, knowledge, and ethical clarity for the future."
+    "Education is not merely the pursuit of academic excellence; it is the journey of discovering one's potential, developing values, and becoming a responsible human being. At Stracey Memorial Composite P U College, we believe that every student possesses unique talents and limitless possibilities.",
+    "Our commitment is to nurture young minds through quality education, discipline, innovation, and meaningful opportunities. We strive to create an environment where knowledge meets wisdom, confidence meets humility, and ambition meets purpose. Our dedicated faculty members guide students to face challenges with courage and turn opportunities into achievements. We encourage our students to think independently, lead responsibly, respect others, and contribute positively to society.",
+    "Let us remember that true education is reflected not only in what we achieve but also in who we become. Together, let us build a future rooted in knowledge, enriched by values, and guided by excellence."
+  ],
+  closing: "With best wishes,",
+  signature: [
+    "Prof. Ravindra Kumar V R",
+    "Principal",
+    "Stracey Memorial Composite P U College"
   ]
 };
 

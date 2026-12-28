@@ -5,7 +5,7 @@ export const announcementsData = [
     badge: "Admissions",
     date: "November 2026",
     urgent: true,
-    summary: "Applications open for Nursery, Primary (Class 1–7), High School (Class 8–10), and I PUC (Science & Commerce streams). Visit our St. Mark's Road admissions desk or submit an online enquiry.",
+    summary: "Applications open for Nursery, Primary (Class 1-7), High School (Class 8-10), and I & II PUC (Science & Commerce streams). Visit our St. Mark's Road admissions desk or submit an online enquiry.",
     link: "/admission-enquiry"
   },
   {
